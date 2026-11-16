@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bastián Cheuquelaf // Silvynth — Desarrollo de Software & Sistemas Linux</title>
+  <meta name="description" content="Portafolio de Bastián Cheuquelaf (Silvynth). Sistemas Linux, infraestructura DevOps, desarrollo en Rust y Python, telemetría y plataformas de software.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Capa sutil de atmósfera visual sin cajas pesadas -->
+  <div class="ambient-layer" aria-hidden="true"></div>
+
+  <!-- Contenedor flotante de previsualización kinética -->
+  <div id="floating-preview" class="floating-preview" aria-hidden="true">
+    <div class="mono-tag preview-tag">SYSTEM TELEMETRY</div>
+    <div class="preview-name">PROJECT TITLE</div>
+    <div class="preview-detail">Arch & Kernel footprint summary.</div>
+  </div>
+
+  <!-- Notificación Toast para feedback óptico -->
+  <div id="toast-notice" class="toast-notice" role="status" aria-live="polite"></div>
+
+  <!-- Barra flotante de anclaje rápido para reclutadores (Cero Cajas - Haute Horlogerie) -->
+  <aside id="sticky-dock" class="sticky-dock" aria-label="Acceso Rápido para Reclutadores">
+    <div class="dock-candidate mono">
+      <span class="pulse-dot" style="width:5px; height:5px;"></span>
+      BASTIÁN CHEUQUELAF
+    </div>
+    <nav class="dock-actions">
+      <a href="cv.pdf" target="_blank" rel="noopener" class="dock-link dock-link-highlight">📄 Ver CV (PDF) ↗</a>
+      <button data-copy="bastian.ch.d@hotmail.com" class="dock-link">✉️ bastian.ch.d@hotmail.com</button>
+      <button data-copy="BA74 91D0 3C2E F801 4B5A 92E4 1A8C 7F3B 6D02 E89A" class="dock-link" title="Copiar Firma Criptográfica GPG">🔑 GPG</button>
+      <a href="https://github.com/Silvynth" target="_blank" rel="noopener" class="dock-link">GitHub ↗</a>
+      <a href="#obras" class="dock-link">↑ Proyectos</a>
+    </nav>
+  </aside>
+
+  <main class="canvas">
+
+    <!-- 00. TELEMETRÍA SUPERIOR & ACCESO INMEDIATO (CERO BORDES DE CAJA) -->
+    <header class="telemetry-bar">
+      <div class="telemetry-node">
+        <span class="pulse-dot" title="Sistemas Activos"></span>
+        <span class="mono">SILVYNTH // BASTIÁN CHEUQUELAF</span>
+      </div>
+      
+      <!-- Reloj Interactivo: Clic para alternar formato 12h / 24h -->
+      <div class="telemetry-center mono" id="live-clock">
+        [ 00:00:00 SCL ]
+      </div>
+
+      <div class="telemetry-right">
+        <!-- Switcher de Perspectiva Tri-Frente (Técnico / Reclutador / Negocio) -->
+        <div class="perspective-selector" role="group" aria-label="Perspectiva de Lectura">
+          <span class="perspective-label">LENTE //</span>
+          <button class="perspective-btn active" data-perspective="tech" title="Enfoque Técnico y de Sistemas (Esmeralda)">TÉCNICO</button>
+          <span class="perspective-divider">/</span>
+          <button class="perspective-btn" data-perspective="recruiter" title="Enfoque Reclutador y Competencias (Celeste)">RECLUTADOR</button>
+          <span class="perspective-divider">/</span>
+          <button class="perspective-btn" data-perspective="business" title="Enfoque Negocio y Retorno Operativo (Naranja)">NEGOCIO</button>
+        </div>
+
+        <a href="cv.pdf" target="_blank" rel="noopener" class="cv-download-btn mono" title="Abrir Currículum en nueva pestaña (PDF directo sin lag)">
+          📄 CV (PDF) ↗
+        </a>
+        <button id="theme-toggle" class="theme-toggle-btn mono" title="Alternar Modo de Alto Contraste (T)">MODE: VOID</button>
+      </div>
+    </header>
+
+    <!-- 01. PRESENTACIÓN // PROPUESTA PROFESIONAL DIRECTA -->
+    <section class="hero-statement">
+      <h1 id="hero-headline">
+        Desarrollo herramientas de sistemas, software de alto rendimiento <span class="dim">y plataformas enfocadas en estabilidad y uso eficiente de recursos.</span>
+      </h1>
+
+      <div class="hero-meta">
+        <span class="mono-tag" id="hero-tag">00 // PERFIL</span>
+        <p class="bio-text" id="hero-bio">
+          Ingeniero de software enfocado en <strong>sistemas Linux, infraestructura DevOps y desarrollo backend</strong>. Trabajo con preferencia en entornos nativos y APIs directas del sistema operativo, integrando librerías o frameworks cuando el proyecto lo requiere. Experiencia en telemetría de procesos con <code>/proc</code>, servicios concurrentes y optimización de recursos en producción.
+        </p>
+      </div>
+
+      <!-- FRANJA EJECUTIVA: LECTURA RÁPIDA -->
+      <div class="recruiter-strip">
+        <div class="recruiter-cell">
+          <span class="recruiter-cell-label" id="rec-cell-01-label">01 // ENFOQUE PROFESIONAL</span>
+          <span class="recruiter-cell-value" id="rec-cell-01-val"><strong>Sistemas Linux & DevOps</strong> / Backend en Rust & Python</span>
+        </div>
+        <div class="recruiter-cell">
+          <span class="recruiter-cell-label" id="rec-cell-02-label">02 // TECNOLOGÍAS PRINCIPALES</span>
+          <span class="recruiter-cell-value" id="rec-cell-02-val">Linux, <strong>Rust</strong>, Python, Docker, PostgreSQL, Btrfs</span>
+        </div>
+        <div class="recruiter-cell">
+          <span class="recruiter-cell-label" id="rec-cell-03-label">03 // DISPONIBILIDAD</span>
+          <span class="recruiter-cell-value" id="rec-cell-03-val">Inmediata • Remoto / Santiago de Chile (UTC-3)</span>
+        </div>
+        <div class="recruiter-cell">
+          <span class="recruiter-cell-label">04 // CONTACTO RÁPIDO</span>
+          <span class="recruiter-cell-value" style="display: flex; gap: 0.8rem; align-items: center;">
+            <a href="cv.pdf" target="_blank" rel="noopener" class="action-link" style="font-size:0.78rem;">Ver CV (PDF) ↗</a>
+            <button data-copy="bastian.ch.d@hotmail.com" class="action-link" style="font-size:0.78rem;">Copiar Correo</button>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. PROYECTOS INSIGNIA // CATÁLOGO KINÉTICO DESTILADO DE LA BÓVEDA -->
+    <section class="section-wrapper" id="obras">
+      <div class="section-lead-grid">
+        <span class="mono-tag section-number">01 // TRABAJO</span>
+        <div class="section-heading-row">
+          <h2 class="section-heading">Proyectos & Sistemas</h2>
+          <button id="expand-all-btn" class="expand-toggle-btn" title="Expandir todos los proyectos para lectura ejecutiva">[ EXPANDIR TODOS ]</button>
+        </div>
+      </div>
+
+      <div class="works-index">
+
+        <!-- Proyecto 01: ABRAXAS (Pre-abierto con datos exactos de la bóveda) -->
+        <article class="work-item is-open">
+          <div class="work-row" 
+               data-tag="ORQUESTADOR & TELEMETRÍA // PROC" 
+               data-name="ABRAXAS" 
+               data-desc="Sistema de gestión y telemetría en Linux. Monitoreo directo en /proc a 60 FPS, instantáneas Btrfs y automatización GitOps.">
+            <span class="work-index mono">01</span>
+            <h3 class="work-title">ABRAXAS <span class="mono work-badge" id="work-01-badge" style="font-size: 0.8rem; font-weight: 300; opacity: 0.5;">[ORQUESTADOR]</span></h3>
+            <span class="work-tech-inline" id="work-01-tech">Python 3.12 • Qt6 • Btrfs</span>
+            <span class="work-metric-inline" id="work-01-metric">&lt;0.5% CPU // Kernel proc</span>
+            <span class="work-year mono">2025</span>
+            <span class="work-toggle-icon mono">+</span>
+          </div>
+
+          <div class="work-drawer">
+            <div class="drawer-inner">
+              <div class="drawer-description" id="work-01-desc">
+                <p>
+                  <strong>Génesis:</strong> Abraxas fue el primer proyecto con interfaz gráfica que desarrollé en Python con PySide6/Qt6, diseñado para estructurar y validar una arquitectura modular desacoplada antes de avanzar hacia desarrollos en lenguajes compilados.
+                </p>
+                <p>
+                  <strong>Arquitectura (29.355 líneas en 67 módulos):</strong> Sistema de monitoreo y gestión para estaciones de trabajo Linux estructurado en dos subsistemas principales: <em>Lumen</em> (gestión visual de ramas Git y contenedores Docker aislados) y <em>Umbra</em> (telemetría de almacenamiento sobre Btrfs, purga automática de snapshots de recuperación antes de actualizaciones del sistema con rollback rápido).
+                </p>
+                <p>
+                  <strong>Seguridad de Procesos:</strong> Sanitización de comandos con permisos de superusuario, manejo seguro del flujo <code>stdin</code> y borrado forense de credenciales en memoria para evitar residuos volátiles.
+                </p>
+                <div class="drawer-actions">
+                  <a href="https://github.com/Silvynth/ABRAXAS" target="_blank" rel="noopener" class="action-link">Repositorio GitHub ↗</a>
+                  <a href="#" class="action-link" data-copy="git clone https://github.com/Silvynth/ABRAXAS.git">Copiar Clone URI</a>
+                </div>
+              </div>
+
+              <div class="drawer-specs">
+                <div class="spec-line">
+                  <span class="spec-label">Hito de Desarrollo</span>
+                  <span class="spec-value mono">Primer Proyecto GUI • Prototipado en Qt6/Python</span>
+                </div>
+                <div class="spec-line">
+                  <span class="spec-label">Volumen de Código</span>
+                  <span class="spec-value mono">29.355 LOC • 67 Módulos Python</span>
+                </div>
+                <div class="spec-line">
+                  <span class="spec-label">Lectura de Métricas</span>
+                  <span class="spec-value mono">Directa en /proc y /sys • Latencia &lt; 1ms</span>
+                </div>
+                <div class="spec-line">
+                  <span class="spec-label">Recuperación de Sistema</span>
+                  <span class="spec-value mono">Instantáneas Btrfs / Rollback en &lt; 2s</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 02: ARTANIS -->
+        <article class="work-item">
+          <div class="work-row" 
+               data-tag="ADMINISTRACIÓN & GRAFO 2D/3D" 
+               data-name="ARTANIS" 
+               data-desc="Aplicación de administración y monitoreo de sistemas con emulación de terminal interactiva y proyección espacial de grafos.">
+            <span class="work-index mono">02</span>
+            <h3 class="work-title">ARTANIS <span class="mono work-badge" id="work-02-badge" style="font-size: 0.8rem; font-weight: 300; opacity: 0.5;">[SISTEMA & GRAFO]</span></h3>
+            <span class="work-tech-inline" id="work-02-tech">PySide6 • PTY Sudo • SQLite</span>
+            <span class="work-metric-inline" id="work-02-metric">60 FPS // Grafo Vectorial</span>
+            <span class="work-year mono">2025</span>
+            <span class="work-toggle-icon mono">+</span>
+          </div>
+
+          <div class="work-drawer">
+            <div class="drawer-inner">
+              <div class="drawer-description" id="work-02-desc">
+                <p>
+                  <strong>Problema:</strong> La administración de entornos locales y la visualización de grandes grafos de información suelen generar fragmentación y pérdida de contexto en interfaces tradicionales.
+                </p>
+                <p>
+                  <strong>Arquitectura:</strong> Aplicación de administración y monitoreo de sistemas con visualización espacial. Incorpora emulación de terminal interactiva con gestión de permisos, motor gráfico 2D/3D con matrices afines a 60 FPS estables para navegación de conocimiento, diagnóstico de red mediante ARP/DNS e inspección de esquemas en bases de datos PostgreSQL.
+                </p>
+                <div class="drawer-actions">
+                  <a href="https://github.com/Silvynth" target="_blank" rel="noopener" class="action-link">Detalles Técnicos en GitHub ↗</a>
+                </div>
+              </div>
+
+              <div class="drawer-specs">
+                <div class="spec-line">
+                  <span class="spec-label">Módulos Principales</span>
+                  <span class="spec-value mono">Terminal interactiva • Diagnóstico de red ARP/DNS</span>
+                </div>
+                <div class="spec-line">
+                  <span class="spec-label">Motor de Visualización</span>
+                  <span class="spec-value mono">Matrices afines 60 FPS • QGraphicsScene</span>
+                </div>
+                <div class="spec-line">
+                  <span class="spec-label">Bases de Datos</span>
+                  <span class="spec-value mono">Inspección de esquemas PostgreSQL • SQLite</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 03: KUROSTRIS -->
+        <article class="work-item">
+          <div class="work-row" 
+               data-tag="RUST 1.99 // SLINT UI" 
+               data-name="KUROSTRIS" 
+               data-desc="Aplicación de escritorio en Rust nativo y Slint con OpenGL ES. Visualización ortogonal de directorios y bajo consumo de memoria.">
+            <span class="work-index mono">03</span>
+            <h3 class="work-title">KUROSTRIS <span class="mono work-badge" id="work-03-badge" style="font-size: 0.8rem; font-weight: 300; opacity: 0.5;">[APLICACIÓN RUST]</span></h3>
+            <span class="work-tech-inline" id="work-03-tech">Rust 1.99 • Slint 1.18 • C99</span>
+            <span class="work-metric-inline" id="work-03-metric">&lt;25 MB RAM // 165 FPS</span>
+            <span class="work-year mono">2026</span>
+            <span class="work-toggle-icon mono">+</span>
+          </div>
+
+          <div class="work-drawer">
+            <div class="drawer-inner">
+              <div class="drawer-description" id="work-03-desc">
+                <p>
+                  <strong>Problema:</strong> Las herramientas basadas en entornos embebidos de navegador web presentan un alto consumo de memoria y lentitud al renderizar estructuras de proyectos masivos.
+                </p>
+                <p>
+                  <strong>Arquitectura:</strong> Aplicación de escritorio desarrollada en Rust con interfaz declarativa en Slint y renderizado OpenGL ES para Wayland. Emplea un sistema de navegación ortogonal que organiza la jerarquía visual de directorios en repositorios de gran escala sin saturación de pantalla.
+                </p>
+                <p>
+                  <strong>Optimización de Rendimiento:</strong> Reconocimiento de archivos de configuración esenciales (<code>.env</code>, <code>docker-compose.yml</code>) y filtrado de carpetas pesadas de dependencias (<code>venv</code>), asegurando una tasa de refresco fluida de 165 FPS sin bloqueos de lectura en disco. Lectura directa de métricas de GPU mediante bindings C con NVML y consumo de memoria inferior a 25 MB en ejecución continua.
+                </p>
+                <div class="drawer-actions">
+                  <a href="https://github.com/Silvynth" target="_blank" rel="noopener" class="action-link">Ver Código en GitHub ↗</a>
+                </div>
+              </div>
+
+              <div class="drawer-specs">
+                <div class="spec-line">
+                  <span class="spec-label">Lenguaje y Gráficos</span>
+                  <span class="spec-value mono">Rust 1.99 • Slint 1.18 • OpenGL ES Shim</span>
+                </div>
+                <div class="spec-line">
+                  <span class="spec-label">Estructura Visual</span>
+                  <span class="spec-value mono">Navegación ortogonal 2D en ángulo de 45°</span>
+                </div>
+                <div class="spec-line">
+                  <span class="spec-label">Consumo de Memoria</span>
+                  <span class="spec-value mono">&lt; 25 MB RAM • Sin recolección de basura</span>
+                </div>
+                <div class="spec-line">
+                  <span class="spec-label">Telemetría GPU</span>
+                  <span class="spec-value mono">Integración C con NVML a microsegundos</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 04: COSMOSHUD -->
+        <article class="work-item">
+          <div class="work-row" 
+               data-tag="NOTIFICADOR KERNEL // WAYLAND" 
+               data-name="COSMOSHUD" 
+               data-desc="Servicio reactivo de monitoreo de archivos mediante inotify con integración de escritorio en Wayland.">
+            <span class="work-index mono">04</span>
+            <h3 class="work-title">COSMOSHUD <span class="mono work-badge" id="work-04-badge" style="font-size: 0.8rem; font-weight: 300; opacity: 0.5;">[MONITOR KERNEL]</span></h3>
+            <span class="work-tech-inline" id="work-04-tech">Kernel inotify • Wayland • Shell</span>
+            <span class="work-metric-inline" id="work-04-metric">Zero-Polling // Event-Driven</span>
+            <span class="work-year mono">2025</span>
+            <span class="work-toggle-icon mono">+</span>
+          </div>
+
+          <div class="work-drawer">
+            <div class="drawer-inner">
+              <div class="drawer-description" id="work-04-desc">
+                <p>
+                  <strong>Problema:</strong> Los programas de monitoreo tradicionales ejecutan comprobaciones constantes en bucle (polling), gastando ciclos de procesador innecesariamente.
+                </p>
+                <p>
+                  <strong>Arquitectura:</strong> Servicio reactivo basado en el subsistema de eventos de archivos del kernel Linux (<code>inotify</code>). Permanece inactivo hasta que ocurre una modificación efectiva en el sistema de archivos, enviando notificaciones inmediatas a la interfaz de escritorio en Wayland sin demoras ni consumo continuo de CPU.
+                </p>
+                <div class="drawer-actions">
+                  <a href="https://github.com/Silvynth" target="_blank" rel="noopener" class="action-link">Ver Configuración & Dotfiles ↗</a>
+                </div>
+              </div>
+
+              <div class="drawer-specs">
+                <div class="spec-line">
+                  <span class="spec-label">Subsistema</span>
+                  <span class="spec-value mono">Linux inotify • Wayland IPC • Shell Scripting</span>
+                </div>
+                <div class="spec-line">
+                  <span class="spec-label">Mecanismo</span>
+                  <span class="spec-value mono">Event-driven sin sondeo (Zero Polling)</span>
+                </div>
+                <div class="spec-line">
+                  <span class="spec-label">Integración</span>
+                  <span class="spec-value mono">Hyprland Compositor • Terminal Kitty</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Proyecto 05: LICARAYEN CONNECT (ERP / LMS Institucional) -->
+        <article class="work-item">
+          <div class="work-row" 
+               data-tag="ENTERPRISE SAAS // POSTGRESQL RLS" 
+               data-name="LICARAYEN CONNECT" 
+               data-desc="Plataforma de gestión institucional escolar y ERP multi-rol con PostgreSQL, Row Level Security (RLS) y Edge Functions.">
+            <span class="work-index mono">05</span>
+            <h3 class="work-title">LICARAYEN CONNECT <span class="mono work-badge" id="work-05-badge" style="font-size: 0.8rem; font-weight: 300; opacity: 0.5;">[ERP / LMS]</span></h3>
+            <span class="work-tech-inline" id="work-05-tech">Flutter Web • PostgreSQL • Supabase</span>
+            <span class="work-metric-inline" id="work-05-metric">Multi-Tenant // RLS Hardened</span>
+            <span class="work-year mono">2025</span>
+            <span class="work-toggle-icon mono">+</span>
+          </div>
+
+          <div class="work-drawer">
+            <div class="drawer-inner">
+              <div class="drawer-description" id="work-05-desc">
+                <p>
+                  <strong>El Problema:</strong> Las instituciones y organizaciones suelen depender de sistemas ERP heredados, fragmentados y lentos que carecen de un aislamiento estricto de privilegios entre estamentos administrativos, docentes y usuarios finales.
+                </p>
+                <p>
+                  <strong>La Arquitectura:</strong> Plataforma integral de gestión escolar y aula virtual construida con Flutter Web y respaldada por Supabase (PostgreSQL relacional). Implementa seguridad de aislamiento multicapa mediante políticas estrictas de seguridad por fila (Row Level Security / RLS), garantizando que las consultas estén restringidas criptográficamente a nivel de base de datos.
+                </p>
+                <p>
+                  <strong>Módulos Críticos de Producción:</strong> Gestión académica (libro de clases digital con registro de asistencia por bloques y calificaciones), módulo de RRHH y liquidaciones salariales con invocación de Edge Functions seguras en Deno/TypeScript, y pipeline de despliegue continuo con GitHub Actions en Firebase Hosting.
+                </p>
+                <div class="drawer-actions">
+                  <span class="mono-tag" style="align-self: center;">PROYECTO EMPRESARIAL AUDITADO EN PRODUCCIÓN</span>
+                </div>
+              </div>
+
+              <div class="drawer-specs">
+                <div class="spec-line">
+                  <span class="spec-label">Stack Núcleo</span>
+                  <span class="spec-value mono">Flutter Web (Dart) • PostgreSQL • Supabase</span>
+                </div>
+                <div class="spec-line">
+                  <span class="spec-label">Backend Serverless</span>
+                  <span class="spec-value mono">Supabase Edge Functions (Deno / TypeScript)</span>
+                </div>
+                <div class="spec-line">
+                  <span class="spec-label">Seguridad de Datos</span>
+                  <span class="spec-value mono">Row Level Security (RLS) • Auditoría Inmutable</span>
+                </div>
+                <div class="spec-line">
+                  <span class="spec-label">Infraestructura & CI/CD</span>
+                  <span class="spec-value mono">Firebase Hosting • GitHub Actions Automático</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 03. PRINCIPIOS DE INGENIERÍA // EDITORIAL COLUMNS (NO CARDS) -->
+    <section class="section-wrapper">
+      <div class="section-lead-grid">
+        <span class="mono-tag section-number">02 // PRINCIPIOS</span>
+        <h2 class="section-heading">Principios de Desarrollo y Arquitectura</h2>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-col">
+          <span class="pillar-num mono">01 // PRIVACIDAD</span>
+          <h3 class="pillar-title">Privacidad y Procesamiento Local</h3>
+          <p class="pillar-text">
+            Diseño aplicaciones que resguardan la privacidad y confidencialidad de la información. Priorizo el almacenamiento local estructurado y modelos privados sobre servicios externos dependientes de la nube.
+          </p>
+        </div>
+
+        <div class="pillar-col">
+          <span class="pillar-num mono">02 // EFICIENCIA</span>
+          <h3 class="pillar-title">Rendimiento y Acceso Directo al Sistema</h3>
+          <p class="pillar-text">
+            Aprovecho interfaces nativas del sistema operativo (como <code>/proc</code> o llamadas POSIX) para obtener telemetría y métricas sin sobrecargas intermedias. Optimizo el consumo de memoria y ciclos de CPU, integrando librerías y frameworks con criterio práctico cuando aportan agilidad real al proyecto.
+          </p>
+        </div>
+
+        <div class="pillar-col">
+          <span class="pillar-num mono">03 // SELECCIÓN TÉCNICA</span>
+          <h3 class="pillar-title">Herramientas según Requerimientos</h3>
+          <p class="pillar-text">
+            Elijo cada lenguaje o runtime por sus características técnicas: Rust para tareas con alta concurrencia y necesidad de memoria predecible; Python para automatización, servicios modulares e interfaces de escritorio; y tecnologías web con PostgreSQL para plataformas de gestión distribuidas.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. REGISTRO TÉCNICO // CAPACIDADES Y ENTORNO -->
+    <section class="section-wrapper">
+      <div class="section-lead-grid">
+        <span class="mono-tag section-number">03 // ENTORNO</span>
+        <h2 class="section-heading">Tecnologías y Herramientas Utilizadas</h2>
+      </div>
+
+      <div class="stack-ledger">
+        <div class="ledger-row">
+          <span class="ledger-category mono">LENGUAJES DE PROGRAMACIÓN</span>
+          <span class="ledger-items">Rust (concurrencia segura, Slint UI, C-FFI), Python (PySide6 / Qt6, AsyncIO, tooling IDP), C (lectura y shims), Dart, Bash / Shell, SQL.</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-category mono">SISTEMAS & KERNEL</span>
+          <span class="ledger-items">Linux Native (Arch, CachyOS, Debian), Systemd, Btrfs/Snapper, llamadas al kernel (/proc, /sys, inotify), Wayland IPC, Docker.</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-category mono">BASES DE DATOS & SEGURIDAD</span>
+          <span class="ledger-items">PostgreSQL (Row Level Security / RLS), SQLite, Supabase Edge Functions (Deno / TypeScript), GitOps con Conventional Commits, firmas GPG.</span>
+        </div>
+        <div class="ledger-row">
+          <span class="ledger-category mono">ARQUITECTURA DE SOFTWARE</span>
+          <span class="ledger-items">Diseño modular, desacoplamiento de capas, servicios orientados a eventos, APIs REST y aplicaciones de escritorio nativas.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. CANAL DIRECTO Y CONTACTO -->
+    <footer class="contact-section" id="contacto">
+      <div class="section-lead-grid">
+        <span class="mono-tag section-number">04 // CONTACTO</span>
+        <h2 class="section-heading">Canal de Contacto Directo</h2>
+      </div>
+
+      <p class="contact-headline">
+        Disponible para oportunidades de desarrollo en sistemas Linux, infraestructura DevOps y desarrollo backend con Rust o Python.
+      </p>
+
+      <div class="channels-list">
+        <button class="channel-btn" data-copy="bastian.ch.d@hotmail.com">
+          <span class="channel-label">Correo Electrónico (Clic para copiar)</span>
+          <span class="channel-value">bastian.ch.d@hotmail.com</span>
+        </button>
+
+        <a href="https://github.com/Silvynth" target="_blank" rel="noopener" class="channel-btn">
+          <span class="channel-label">Repositorio de Código</span>
+          <span class="channel-value">github.com/Silvynth ↗</span>
+        </a>
+
+        <a href="cv.pdf" target="_blank" rel="noopener" class="channel-btn">
+          <span class="channel-label">Currículum Vitae Completo (PDF)</span>
+          <span class="channel-value">Ver CV (PDF) ↗</span>
+        </a>
+
+        <button class="channel-btn" data-copy="BA74 91D0 3C2E F801 4B5A 92E4 1A8C 7F3B 6D02 E89A">
+          <span class="channel-label">Firma Criptográfica GPG (Clic para copiar)</span>
+          <span class="channel-value mono">BA74 91D0 ... E89A</span>
+        </button>
+      </div>
+
+      <div class="colophon-bar">
+        <div class="mono">
+          © 2026 BASTIÁN CHEUQUELAF • DESARROLLO DE SOFTWARE & SISTEMAS LINUX
+        </div>
+
+        <div class="keyboard-hints mono">
+          <span><span class="kbd">1-5</span> PROYECTOS</span>
+          <span><span class="kbd">P</span> LENTE</span>
+          <span><span class="kbd">ESC</span> CERRAR</span>
+          <span><span class="kbd">T</span> TEMA</span>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
