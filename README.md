@@ -35,7 +35,7 @@ This architecture solves both:
 
 1. **`01 ABRAXAS` [Orquestador & Telemetría // proc]**: Linux workstation management and telemetry cockpit. Prototyped in Python 3.12 with Qt6/PySide6 (29.355 LOC across 67 modules), direct `/proc` inspection, and atomic Btrfs sub-2s rollbacks.
 2. **`02 ARTANIS` [Sistemas & Grafo 2D/3D]**: Diagnostic platform with interactive PTY terminal emulation, 60 FPS affine matrix graph visualization, and PostgreSQL schema inspection.
-3. **`03 KUROSTRIS` [Aplicación Rust Nativa]**: High-performance repository navigator built with Rust 1.99, Slint UI, OpenGL ES for Wayland, C99 NVML GPU telemetry, and <25 MB RAM consumption without garbage collection.
+3. **`03 KUROSTRIS` [Investigación & Arquitectura Rust]**: File tree management and research project designed to preload arbitrary file paths in giant corporate repositories without I/O lag. Built in Rust 1.99 with Slint UI, OpenGL ES for Wayland, C99 NVML GPU telemetry, and <25 MB RAM consumption without garbage collection.
 4. **`04 COSMOSHUD` [Gráficos 3D en C99 & Matemáticas]**: Experimental native 3D visualizer for Obsidian knowledge graphs built with pure C99, OpenGL, and Xlib. Employs 3D baricentric mathematics, orbital trajectories, and reactive Linux kernel `inotify` integration at 60 FPS with 0% idle CPU.
 5. **`05 LICARAYEN CONNECT` [Enterprise SaaS // PostgreSQL RLS]**: Institutional school management and ERP platform with Flutter Web, PostgreSQL Row Level Security (RLS), and serverless Edge Functions in Deno/TypeScript.
 

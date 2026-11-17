@@ -215,15 +215,15 @@ const LENS_DATA = {
         `
       },
       '03': {
-        badge: '[APLICACIÓN RUST NATIVA]',
-        tech: 'Rust 1.99 • Slint 1.18 • C99',
+        badge: '[INVESTIGACIÓN // PRECARGA DE RUTAS EN RUST]',
+        tech: 'Rust 1.99 • Slint 1.18 • C99 NVML',
         metric: '<25 MB RAM // 165 FPS',
-        rowTag: 'RUST 1.99 // SLINT UI',
-        rowDesc: 'Visualizador ortogonal de repositorios en Rust y Slint OpenGL ES sin recolección de basura.',
+        rowTag: 'RUST 1.99 // ARQUITECTURA DE ARCHIVOS',
+        rowDesc: 'Investigación sobre precarga instantánea de rutas en repositorios gigantes con Rust y Slint.',
         desc: `
-          <p><strong>Problema:</strong> Las herramientas basadas en entornos embebidos de navegador web presentan un alto consumo de memoria y lentitud al renderizar estructuras de proyectos masivos.</p>
-          <p><strong>Arquitectura:</strong> Aplicación de escritorio en Rust nativo con interfaz declarativa Slint y renderizado OpenGL ES para Wayland. Emplea un sistema de navegación ortogonal que organiza la jerarquía visual de directorios en repositorios de gran escala sin saturación de pantalla.</p>
-          <p><strong>Optimización de Rendimiento:</strong> Reconocimiento de configuraciones esenciales (.env, docker-compose) y filtrado de dependencias (venv), logrando 165 FPS fluidos sin bloqueos de I/O. Telemetría de GPU mediante bindings C con NVML y consumo de memoria inferior a 25 MB en ejecución continua sin garbage collector.</p>
+          <p><strong>Propósito de Investigación:</strong> Kurostris nació como un proyecto de investigación técnica sobre indexación, orden y gestión de árboles masivos de archivos, diseñado para resolver el desafío de precargar rutas de forma instantánea en proyectos gigantes o corporativos sin latencia de I/O.</p>
+          <p><strong>Arquitectura de Alto Rendimiento:</strong> Aplicación nativa en Rust compilado con interfaz declarativa en Slint y renderizado OpenGL ES para Wayland. Emplea un sistema de proyección ortogonal en 45° que organiza jerarquías de gran volumen sin congestión de pantalla.</p>
+          <p><strong>Eficiencia Extrema:</strong> Filtrado inteligente de artefactos de compilación pesados, logrando una tasa de refresco fluida de 165 FPS. Integración C con NVML para telemetría directa de GPU a microsegundos y consumo estricto menor a 25 MB de RAM en ejecución continua sin recolector de basura.</p>
           <div class="drawer-actions">
             <a href="https://github.com/Silvynth" target="_blank" rel="noopener" class="action-link">Ver Código en GitHub ↗</a>
           </div>
@@ -304,14 +304,14 @@ const LENS_DATA = {
         `
       },
       '03': {
-        badge: '[DESARROLLO EN RUST]',
+        badge: '[INVESTIGACIÓN & ARQUITECTURA RUST]',
         tech: 'Rust • Slint UI • OpenGL ES',
-        metric: 'Eficiencia Extrema (<25MB)',
-        rowTag: 'INGENIERÍA EN RUST // DESKTOP',
-        rowDesc: 'Demostración de rendimiento nativo en Rust con manejo seguro de memoria y arquitectura moderna.',
+        metric: 'Precarga de Rutas // <25MB',
+        rowTag: 'RUST 1.99 // PRECARGA MASIVA',
+        rowDesc: 'Investigación sobre precarga y navegación de rutas aleatorias en proyectos gigantes con Rust y Slint.',
         desc: `
-          <p><strong>Visión del Proyecto:</strong> Aplicación de escritorio diseñada para demostrar la eficiencia de Rust frente a alternativas basadas en navegadores embebidos, garantizando una respuesta instantánea y mínimo consumo de recursos del sistema.</p>
-          <p><strong>Competencias Evidenciadas:</strong> Dominio de Rust moderno y su sistema de tipos estricto, gestión de concurrencia segura, desarrollo de interfaces declarativas con Slint e integración con librerías nativas del sistema operativo en C.</p>
+          <p><strong>Propósito de Investigación:</strong> Kurostris nació como un proyecto de investigación aplicada sobre el ordenamiento y gestión eficiente de múltiples archivos a gran escala, con la meta de precargar rutas arbitrarias de forma instantánea en proyectos corporativos o repositorios gigantescos sin saturar la memoria.</p>
+          <p><strong>Competencias Evidenciadas:</strong> Dominio de Rust moderno y su sistema de tipos estricto, gestión de concurrencia segura, desarrollo de interfaces declarativas con Slint, aceleración OpenGL ES y cero penalización de recolección de basura.</p>
           <div class="drawer-actions">
             <a href="https://github.com/Silvynth" target="_blank" rel="noopener" class="action-link">Ver Código en GitHub ↗</a>
           </div>
@@ -391,14 +391,14 @@ const LENS_DATA = {
         `
       },
       '03': {
-        badge: '[EFICIENCIA DE RECURSOS]',
+        badge: '[PRODUCTIVIDAD EN PROYECTOS GIGANTES]',
         tech: 'Binario Nativo • Rust • Cero GC',
-        metric: '90% Ahorro de Memoria RAM',
-        rowTag: 'EFICIENCIA ENERGÉTICA & CÓMPUTO',
-        rowDesc: 'Software nativo ultraligero que alarga la vida útil del hardware corporativo.',
+        metric: 'Precarga Instantánea // -90% RAM',
+        rowTag: 'ESCALABILIDAD EN CÓDIGO MASIVO',
+        rowDesc: 'Eliminación del lag y ahorro de memoria al explorar repositorios masivos en entornos corporativos.',
         desc: `
-          <p><strong>Impacto de Negocio:</strong> Las herramientas web tradicionales consumen gigabytes de memoria, ralentizan los equipos de los empleados y obligan a costosas renovaciones prematuras de hardware.</p>
-          <p><strong>Valor Aportado:</strong> Al estar compilado directamente en lenguaje nativo, consume menos de 25 MB de memoria RAM (una reducción de más del 90% respecto a herramientas convencionales), asegurando máxima agilidad de trabajo y prolongando la vida útil de los equipos corporativos.</p>
+          <p><strong>Impacto de Negocio:</strong> En proyectos corporativos de gran escala, las herramientas de desarrollo convencionales tardan segundos en indexar directorios y consumen gigabytes de memoria, degradando la productividad de los equipos.</p>
+          <p><strong>Valor Aportado:</strong> Kurostris resuelve este cuello de botella permitiendo precargar y navegar miles de rutas de archivos de manera instantánea y aleatoria. Al estar desarrollado en Rust nativo, consume menos de 25 MB de memoria RAM (una reducción de más del 90%), evitando bloqueos y aumentando la velocidad de navegación del desarrollador.</p>
           <div class="drawer-actions">
             <a href="https://github.com/Silvynth" target="_blank" rel="noopener" class="action-link">Ver Código en GitHub ↗</a>
           </div>
