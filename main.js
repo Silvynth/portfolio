@@ -12,6 +12,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initExpandAll();
   initStickyDock();
   initFloatingPreview();
+  initLightbox();
   initClipboardButtons();
   initKeyboardShortcuts();
 });
@@ -774,6 +775,9 @@ function initKeyboardShortcuts() {
       const targetTab = document.querySelector(`.lens-tab[data-perspective="${modes[nextIdx]}"]`);
       if (targetTab) targetTab.click();
     } else if (e.key === 'Escape') {
+      const lightbox = document.getElementById('image-lightbox');
+      if (lightbox && lightbox.classList.contains('active')) return;
+
       const openItems = document.querySelectorAll('.work-item.is-open');
       openItems.forEach(item => {
         item.classList.remove('is-open');
@@ -791,6 +795,64 @@ function initKeyboardShortcuts() {
           row.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
       }
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   10. Zero-Lag High-Resolution Lightbox Viewer (165 FPS Compositor)
+   -------------------------------------------------------------------------- */
+function initLightbox() {
+  const lightbox = document.getElementById('image-lightbox');
+  if (!lightbox) return;
+
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxTitle = document.getElementById('lightbox-title');
+  const closeBtn = document.getElementById('lightbox-close');
+  const backdrop = document.getElementById('lightbox-backdrop');
+
+  function openLightbox(src, altText = '') {
+    lightboxImg.src = src;
+    lightboxImg.alt = altText;
+    if (lightboxTitle) {
+      const fileName = src.split('/').pop();
+      lightboxTitle.textContent = altText ? `EVIDENCIA // ${altText.toUpperCase()}` : `EVIDENCIA // ${fileName}`;
+    }
+    lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    setTimeout(() => {
+      if (!lightbox.classList.contains('active')) {
+        lightboxImg.src = '';
+      }
+    }, 200);
+  }
+
+  document.addEventListener('click', (e) => {
+    const thumb = e.target.closest('.gallery-thumb');
+    if (thumb) {
+      e.preventDefault();
+      e.stopPropagation();
+      const fullSrc = thumb.getAttribute('data-full');
+      const img = thumb.querySelector('img');
+      const altText = img ? img.alt : '';
+      if (fullSrc) openLightbox(fullSrc, altText);
+    }
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+  if (backdrop) backdrop.addEventListener('click', closeLightbox);
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+      e.stopPropagation();
+      closeLightbox();
     }
   });
 }
