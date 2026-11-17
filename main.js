@@ -811,13 +811,74 @@ function initLightbox() {
   const closeBtn = document.getElementById('lightbox-close');
   const backdrop = document.getElementById('lightbox-backdrop');
 
-  function openLightbox(src, altText = '') {
-    lightboxImg.src = src;
-    lightboxImg.alt = altText;
-    if (lightboxTitle) {
-      const fileName = src.split('/').pop();
-      lightboxTitle.textContent = altText ? `EVIDENCIA // ${altText.toUpperCase()}` : `EVIDENCIA // ${fileName}`;
+  // Preloaded image URL cache
+  const preloadedUrls = new Set();
+
+  function preloadImage(src) {
+    if (!src || preloadedUrls.has(src)) return;
+    const img = new Image();
+    img.decoding = 'async';
+    img.src = src;
+    preloadedUrls.add(src);
+  }
+
+  // Predictive Preloading: preload full high-res on hover / focus / touchstart
+  document.addEventListener('pointerover', (e) => {
+    const thumb = e.target.closest('.gallery-thumb');
+    if (thumb) {
+      const fullSrc = thumb.getAttribute('data-full');
+      if (fullSrc) preloadImage(fullSrc);
     }
+  }, { passive: true });
+
+  document.addEventListener('focusin', (e) => {
+    const thumb = e.target.closest('.gallery-thumb');
+    if (thumb) {
+      const fullSrc = thumb.getAttribute('data-full');
+      if (fullSrc) preloadImage(fullSrc);
+    }
+  }, { passive: true });
+
+  // Background Preloading: when an accordion drawer opens, preload its gallery images
+  document.querySelectorAll('.work-item').forEach(item => {
+    const row = item.querySelector('.work-row');
+    if (!row) return;
+    row.addEventListener('click', () => {
+      setTimeout(() => {
+        if (item.classList.contains('is-open')) {
+          const thumbs = item.querySelectorAll('.gallery-thumb');
+          thumbs.forEach(t => {
+            const full = t.getAttribute('data-full');
+            if (full) preloadImage(full);
+          });
+        }
+      }, 120);
+    }, { passive: true });
+  });
+
+  function openLightbox(src, altText = '') {
+    if (!src) return;
+
+    if (lightboxTitle) {
+      const fileName = src.split('/').pop().replace(/\.[^.]+$/, '');
+      lightboxTitle.textContent = altText ? `EVIDENCIA // ${altText.toUpperCase()}` : `EVIDENCIA // ${fileName.toUpperCase()}`;
+    }
+
+    lightboxImg.decoding = 'async';
+    lightboxImg.alt = altText;
+
+    if (lightboxImg.src !== src && !lightboxImg.src.endsWith(src)) {
+      lightboxImg.classList.add('is-loading');
+      lightboxImg.onload = () => lightboxImg.classList.remove('is-loading');
+      lightboxImg.onerror = () => lightboxImg.classList.remove('is-loading');
+      lightboxImg.src = src;
+      if (lightboxImg.complete) {
+        lightboxImg.classList.remove('is-loading');
+      }
+    } else {
+      lightboxImg.classList.remove('is-loading');
+    }
+
     lightbox.classList.add('active');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -827,11 +888,6 @@ function initLightbox() {
     lightbox.classList.remove('active');
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    setTimeout(() => {
-      if (!lightbox.classList.contains('active')) {
-        lightboxImg.src = '';
-      }
-    }, 200);
   }
 
   document.addEventListener('click', (e) => {

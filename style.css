@@ -689,7 +689,9 @@ body.theme-paper .sticky-dock {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s ease, visibility 0.2s ease;
+  contain: strict;
+  will-change: opacity;
+  transition: opacity 0.12s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.12s cubic-bezier(0.16, 1, 0.3, 1);
   padding: clamp(1rem, 3vw, 2.5rem);
 }
 
@@ -702,13 +704,12 @@ body.theme-paper .sticky-dock {
 .lightbox-backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(9, 9, 11, 0.94);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(9, 9, 11, 0.96);
+  will-change: opacity;
 }
 
 body.theme-paper .lightbox-backdrop {
-  background: rgba(248, 250, 252, 0.96);
+  background: rgba(248, 250, 252, 0.97);
 }
 
 .lightbox-stage {
@@ -719,6 +720,13 @@ body.theme-paper .lightbox-backdrop {
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
+  transform: scale(0.985);
+  transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.image-lightbox.active .lightbox-stage {
+  transform: scale(1);
 }
 
 .lightbox-topbar {
@@ -742,7 +750,8 @@ body.theme-paper .lightbox-backdrop {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   cursor: pointer;
-  transition: color 0.15s ease;
+  transition: color 0.12s ease;
+  padding: 4px 8px;
 }
 
 .lightbox-close:hover {
@@ -762,11 +771,19 @@ body.theme-paper .lightbox-backdrop {
   max-height: 82vh;
   object-fit: contain;
   border: 1px solid var(--hairline-hover);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  opacity: 1;
+  transition: opacity 0.1s ease;
+  will-change: opacity;
+}
+
+.lightbox-img.is-loading {
+  opacity: 0.5;
+  filter: contrast(0.9);
 }
 
 body.theme-paper .lightbox-img {
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.14);
 }
 
 .lightbox-footer {
