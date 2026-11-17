@@ -230,16 +230,16 @@ const LENS_DATA = {
         `
       },
       '04': {
-        badge: '[NOTIFICADOR KERNEL INOTIFY]',
-        tech: 'Kernel inotify • Wayland IPC • Shell',
-        metric: 'Zero-Polling // Event-Driven',
-        rowTag: 'NOTIFICADOR KERNEL // WAYLAND',
-        rowDesc: 'Daemon reactivo de monitoreo de archivos acoplado a eventos inotify sin bucles de comprobación.',
+        badge: '[VISUALIZADOR 3D // C99 & OPENGL]',
+        tech: 'C99 • OpenGL • Xlib • inotify',
+        metric: '60 FPS // Topología Baricéntrica',
+        rowTag: 'C99 NATIVO // GRÁFICOS 3D',
+        rowDesc: 'Exploración en C99 puro y OpenGL con cálculo baricéntrico de nodos y reactividad inotify.',
         desc: `
-          <p><strong>Problema:</strong> Los monitores tradicionales ejecutan bucles continuos de comprobación (polling), consumiendo ciclos de procesador de forma innecesaria.</p>
-          <p><strong>Arquitectura:</strong> Daemon reactivo acoplado directamente al subsistema de eventos de archivos inotify del kernel Linux. Permanece en suspensión total hasta que ocurre una modificación en disco, despachando señales inmediatas a la interfaz de escritorio en Wayland con consumo cero de CPU en reposo.</p>
+          <p><strong>Naturaleza del Proyecto:</strong> Proyecto experimental desarrollado como hobby e investigación práctica sobre el rendimiento de lenguajes nativos compilados (C99 puro) y renderizado gráfico directo con OpenGL sin frameworks de interfaz pesados. No pretende resolver una necesidad comercial, sino explorar la computación gráfica directa y el control total de recursos a bajo nivel.</p>
+          <p><strong>Cálculo Matemático & Topología:</strong> Aplica fórmulas matemáticas de mecánica orbital y coordenadas baricéntricas para organizar y proyectar las notas de una base de conocimiento (Obsidian) en 13 sistemas tridimensionales en rotación. Incluye cálculo de trayectorias parabólicas balísticas, propagación de ondas senoidales y detección reactiva de cambios en el sistema de archivos con llamadas a inotify del kernel Linux, garantizando 60 FPS estables con 0% de uso de CPU en reposo.</p>
           <div class="drawer-actions">
-            <a href="https://github.com/Silvynth" target="_blank" rel="noopener" class="action-link">Ver Configuración & Dotfiles ↗</a>
+            <a href="https://github.com/Silvynth/CosmosHUD" target="_blank" rel="noopener" class="action-link">Repositorio GitHub ↗</a>
           </div>
         `
       },
@@ -318,16 +318,16 @@ const LENS_DATA = {
         `
       },
       '04': {
-        badge: '[AUTOMATIZACIÓN LINUX]',
-        tech: 'Linux Kernel • Bash • IPC',
-        metric: 'Automatización Reactiva',
-        rowTag: 'AUTOMATIZACIÓN DE SISTEMAS',
-        rowDesc: 'Servicio en segundo plano para monitoreo de cambios y automatización de flujos de trabajo.',
+        badge: '[GRÁFICOS EN C99 & MATEMÁTICAS]',
+        tech: 'C99 • OpenGL • Linux POSIX',
+        metric: 'C99 Puro & Cero Frameworks',
+        rowTag: 'INGENIERÍA NATIVA C99',
+        rowDesc: 'Software experimental de gráficos en C99 y OpenGL demostrando dominio de matemáticas y bajo nivel.',
         desc: `
-          <p><strong>Visión del Proyecto:</strong> Servicio de monitoreo en segundo plano que responde en tiempo real a modificaciones de archivos y dispara acciones automáticas sin recargar el sistema.</p>
-          <p><strong>Competencias Evidenciadas:</strong> Manejo avanzado del sistema operativo Linux, comunicación entre procesos (IPC), scripting robusto para automatización de tareas y desarrollo de daemons de infraestructura.</p>
+          <p><strong>Visión del Proyecto:</strong> Proyecto personal de exploración técnica para estudiar el comportamiento de lenguajes nativos y llamadas directas al sistema operativo. Desarrollado en C99 puro y OpenGL sin depender de bibliotecas de interfaz pesadas.</p>
+          <p><strong>Competencias Evidenciadas:</strong> Programación gráfica contra Xlib y OpenGL, implementación de modelos matemáticos para el posicionamiento y cálculo de nodos espaciales en 3D, y sincronización reactiva con llamadas al kernel Linux (inotify).</p>
           <div class="drawer-actions">
-            <a href="https://github.com/Silvynth" target="_blank" rel="noopener" class="action-link">Ver Configuración & Dotfiles ↗</a>
+            <a href="https://github.com/Silvynth/CosmosHUD" target="_blank" rel="noopener" class="action-link">Repositorio GitHub ↗</a>
           </div>
         `
       },
@@ -405,16 +405,16 @@ const LENS_DATA = {
         `
       },
       '04': {
-        badge: '[ALERTAS INMEDIATAS]',
-        tech: 'Eventos en Tiempo Real • Cero Carga',
-        metric: 'Cero Consumo en Reposo',
-        rowTag: 'AUDITORÍA & TELEMETRÍA',
-        rowDesc: 'Detección en tiempo real de cambios no autorizados con impacto cero en el rendimiento.',
+        badge: '[EXPLORACIÓN DE BAJO NIVEL]',
+        tech: 'C99 Nativo • OpenGL • Cero Sobrecarga',
+        metric: '0% CPU en Reposo',
+        rowTag: 'ESTUDIO DE RENDIMIENTO NATIVO',
+        rowDesc: 'Proyecto experimental para medir el comportamiento extremo de recursos y algoritmos espaciales.',
         desc: `
-          <p><strong>Impacto de Negocio:</strong> Monitoreo continuo del entorno de trabajo sin generar costos adicionales de procesador ni ralentizar la jornada laboral.</p>
-          <p><strong>Valor Aportado:</strong> Detecta instantáneamente modificaciones en archivos clave de configuración y envía alertas inmediatas, lo que permite auditar cambios de forma oportuna sin consumir recursos de cómputo en segundo plano.</p>
+          <p><strong>Propósito:</strong> Ejercicio de investigación técnica y hobby personal enfocado en comprender el comportamiento y límites de rendimiento del software nativo cuando se prescinde de capas intermedias y navegadores embebidos.</p>
+          <p><strong>Valor Técnico:</strong> Ilustra el dominio de algoritmos matemáticos complejos y renderizado gráfico fluido sin fugas de memoria ni consumo fantasma de CPU en segundo plano.</p>
           <div class="drawer-actions">
-            <a href="https://github.com/Silvynth" target="_blank" rel="noopener" class="action-link">Ver Configuración & Dotfiles ↗</a>
+            <a href="https://github.com/Silvynth/CosmosHUD" target="_blank" rel="noopener" class="action-link">Repositorio GitHub ↗</a>
           </div>
         `
       },
