@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initClock();
   initThemeToggle();
   initPerspectiveSwitcher();
+  initGhostCursorCue();
   initAccordionWorks();
   initExpandAll();
   initStickyDock();
@@ -536,6 +537,116 @@ function initPerspectiveSwitcher() {
 
   // Initial application
   applyPerspective(savedPerspective, false);
+}
+
+/* --------------------------------------------------------------------------
+   6.1 Ghost Cursor Demo Cue (Onboarding micro-interaction)
+   -------------------------------------------------------------------------- */
+function initGhostCursorCue() {
+  const ghost = document.getElementById('ghost-cursor');
+  const bar = document.querySelector('.hero-lens-bar');
+  const techTab = document.querySelector('.lens-tab[data-perspective="tech"]');
+  if (!ghost || !bar || !techTab) return;
+
+  // Don't show if already seen in this session or if window width is too small
+  if (sessionStorage.getItem('silvynth-lens-hint-seen')) {
+    ghost.style.display = 'none';
+    return;
+  }
+  if (window.innerWidth < 640) {
+    ghost.style.display = 'none';
+    return;
+  }
+
+  let hasAborted = false;
+  const timers = [];
+
+  function abort(immediate = false) {
+    if (hasAborted) return;
+    hasAborted = true;
+    timers.forEach(t => clearTimeout(t));
+    sessionStorage.setItem('silvynth-lens-hint-seen', 'true');
+
+    if (immediate) {
+      ghost.style.display = 'none';
+    } else {
+      ghost.style.opacity = '0';
+      setTimeout(() => {
+        if (ghost.parentNode) ghost.style.display = 'none';
+      }, 350);
+    }
+
+    if (techTab) techTab.classList.remove('simulated-click');
+    removeListeners();
+  }
+
+  function removeListeners() {
+    window.removeEventListener('mousemove', onUserInteract);
+    window.removeEventListener('scroll', onUserInteract);
+    window.removeEventListener('touchstart', onUserInteract);
+    window.removeEventListener('keydown', onUserInteract);
+  }
+
+  function onUserInteract() {
+    abort(false);
+  }
+
+  window.addEventListener('mousemove', onUserInteract, { passive: true, once: true });
+  window.addEventListener('scroll', onUserInteract, { passive: true, once: true });
+  window.addEventListener('touchstart', onUserInteract, { passive: true, once: true });
+  window.addEventListener('keydown', onUserInteract, { passive: true, once: true });
+
+  // Schedule the kinetic sequence if user stays idle for 1.3s
+  timers.push(setTimeout(() => {
+    if (hasAborted) return;
+
+    const barRect = bar.getBoundingClientRect();
+    const tabRect = techTab.getBoundingClientRect();
+
+    // Calculate relative coordinates inside the bar
+    const targetX = (tabRect.left - barRect.left) + (tabRect.width * 0.42);
+    const targetY = (tabRect.top - barRect.top) + (tabRect.height * 0.38);
+
+    // Initial position: 90px to the bottom-right
+    const startX = targetX + 90;
+    const startY = targetY + 65;
+
+    ghost.style.transition = 'none';
+    ghost.style.transform = `translate3d(${startX}px, ${startY}px, 0)`;
+    ghost.style.opacity = '0';
+
+    // Fade in
+    timers.push(setTimeout(() => {
+      if (hasAborted) return;
+      ghost.style.transition = 'opacity 0.35s ease, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1)';
+      ghost.style.opacity = '1';
+
+      // Glide to target tab
+      timers.push(setTimeout(() => {
+        if (hasAborted) return;
+        ghost.style.transform = `translate3d(${targetX}px, ${targetY}px, 0)`;
+
+        // Simulate click on arrival
+        timers.push(setTimeout(() => {
+          if (hasAborted) return;
+          ghost.classList.add('clicking');
+          ghost.classList.add('show-badge');
+          techTab.classList.add('simulated-click');
+
+          // Release simulated click
+          timers.push(setTimeout(() => {
+            if (hasAborted) return;
+            ghost.classList.remove('clicking');
+
+            // Fade out smoothly after user has seen it
+            timers.push(setTimeout(() => {
+              abort(false);
+            }, 1000));
+          }, 350));
+        }, 920));
+      }, 50));
+    }, 60));
+  }, 1300));
 }
 
 /* --------------------------------------------------------------------------
