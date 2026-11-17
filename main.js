@@ -436,10 +436,10 @@ const LENS_DATA = {
 };
 
 function initPerspectiveSwitcher() {
-  const buttons = document.querySelectorAll('.perspective-btn');
-  if (!buttons.length) return;
+  const tabs = document.querySelectorAll('.lens-tab');
+  if (!tabs.length) return;
 
-  const savedPerspective = localStorage.getItem('silvynth-perspective') || 'tech';
+  const savedPerspective = localStorage.getItem('silvynth-perspective') || 'recruiter';
 
   function applyPerspective(lens, notify = false) {
     const data = LENS_DATA[lens];
@@ -447,53 +447,72 @@ function initPerspectiveSwitcher() {
 
     document.body.dataset.perspective = lens;
 
-    buttons.forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.perspective === lens);
+    tabs.forEach(tab => {
+      const isActive = tab.dataset.perspective === lens;
+      tab.classList.toggle('active', isActive);
+      tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
     });
 
-    // Update Hero elements
-    const heroHeadline = document.getElementById('hero-headline');
-    const heroTag = document.getElementById('hero-tag');
-    const heroBio = document.getElementById('hero-bio');
+    // Elements to smoothly animate
+    const animTargets = [
+      document.getElementById('hero-headline'),
+      document.getElementById('hero-bio'),
+      document.querySelector('.recruiter-strip')
+    ].filter(Boolean);
 
-    if (heroHeadline) heroHeadline.innerHTML = data.heroHeadline;
-    if (heroTag) heroTag.textContent = data.heroTag;
-    if (heroBio) heroBio.innerHTML = data.heroBio;
+    animTargets.forEach(el => el.classList.add('lens-swapping'));
 
-    // Update Recruiter Strip Cells
-    data.cells.forEach((cell, idx) => {
-      const num = String(idx + 1).padStart(2, '0');
-      const labelEl = document.getElementById(`rec-cell-${num}-label`);
-      const valEl = document.getElementById(`rec-cell-${num}-val`);
-      if (labelEl) labelEl.textContent = cell.label;
-      if (valEl) valEl.innerHTML = cell.val;
-    });
+    setTimeout(() => {
+      // Update Hero elements
+      const heroHeadline = document.getElementById('hero-headline');
+      const heroTag = document.getElementById('hero-tag');
+      const heroBio = document.getElementById('hero-bio');
 
-    // Update Projects 01-05
-    Object.entries(data.projects).forEach(([num, pData]) => {
-      const badgeEl = document.getElementById(`work-${num}-badge`);
-      const techEl = document.getElementById(`work-${num}-tech`);
-      const metricEl = document.getElementById(`work-${num}-metric`);
-      const descEl = document.getElementById(`work-${num}-desc`);
+      if (heroHeadline) heroHeadline.innerHTML = data.heroHeadline;
+      if (heroTag) heroTag.textContent = data.heroTag;
+      if (heroBio) heroBio.innerHTML = data.heroBio;
 
-      if (badgeEl) badgeEl.textContent = pData.badge;
-      if (techEl) techEl.textContent = pData.tech;
-      if (metricEl) metricEl.innerHTML = pData.metric;
-      if (descEl) descEl.innerHTML = pData.desc;
+      // Update Recruiter Strip Cells
+      data.cells.forEach((cell, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        const labelEl = document.getElementById(`rec-cell-${num}-label`);
+        const valEl = document.getElementById(`rec-cell-${num}-val`);
+        if (labelEl) labelEl.textContent = cell.label;
+        if (valEl) valEl.innerHTML = cell.val;
+      });
 
-      // Update Work Row dataset for floating preview
-      const workItem = badgeEl ? badgeEl.closest('.work-item') : null;
-      if (workItem) {
-        const row = workItem.querySelector('.work-row');
-        if (row) {
-          row.setAttribute('data-tag', pData.rowTag);
-          row.setAttribute('data-desc', pData.rowDesc);
+      // Update Projects 01-05
+      Object.entries(data.projects).forEach(([num, pData]) => {
+        const badgeEl = document.getElementById(`work-${num}-badge`);
+        const techEl = document.getElementById(`work-${num}-tech`);
+        const metricEl = document.getElementById(`work-${num}-metric`);
+        const descEl = document.getElementById(`work-${num}-desc`);
+
+        if (badgeEl) badgeEl.textContent = pData.badge;
+        if (techEl) techEl.textContent = pData.tech;
+        if (metricEl) metricEl.innerHTML = pData.metric;
+        if (descEl) descEl.innerHTML = pData.desc;
+
+        // Update Work Row dataset for floating preview
+        const workItem = badgeEl ? badgeEl.closest('.work-item') : null;
+        if (workItem) {
+          const row = workItem.querySelector('.work-row');
+          if (row) {
+            row.setAttribute('data-tag', pData.rowTag);
+            row.setAttribute('data-desc', pData.rowDesc);
+          }
         }
-      }
-    });
+      });
 
-    // Re-bind copy buttons inside injected descriptions
-    initClipboardButtons();
+      // Re-bind copy buttons inside injected descriptions
+      initClipboardButtons();
+
+      animTargets.forEach(el => {
+        el.classList.remove('lens-swapping');
+        el.classList.add('lens-swapped');
+        setTimeout(() => el.classList.remove('lens-swapped'), 250);
+      });
+    }, 120);
 
     localStorage.setItem('silvynth-perspective', lens);
 
@@ -502,9 +521,15 @@ function initPerspectiveSwitcher() {
     }
   }
 
-  buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const lens = btn.dataset.perspective;
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const lens = tab.dataset.perspective;
+      // Trigger tactile click animation
+      tab.classList.remove('just-clicked');
+      void tab.offsetWidth; // Force reflow for animation restart
+      tab.classList.add('just-clicked');
+      setTimeout(() => tab.classList.remove('just-clicked'), 450);
+
       applyPerspective(lens, true);
     });
   });
@@ -631,12 +656,12 @@ function initKeyboardShortcuts() {
       const toggleBtn = document.getElementById('theme-toggle');
       if (toggleBtn) toggleBtn.click();
     } else if (e.key === 'p' || e.key === 'P') {
-      // Cycle through perspectives: tech -> recruiter -> business -> tech
-      const modes = ['tech', 'recruiter', 'business'];
-      const current = document.body.dataset.perspective || 'tech';
+      // Cycle through perspectives: recruiter -> tech -> business -> recruiter
+      const modes = ['recruiter', 'tech', 'business'];
+      const current = document.body.dataset.perspective || 'recruiter';
       const nextIdx = (modes.indexOf(current) + 1) % modes.length;
-      const targetBtn = document.querySelector(`.perspective-btn[data-perspective="${modes[nextIdx]}"]`);
-      if (targetBtn) targetBtn.click();
+      const targetTab = document.querySelector(`.lens-tab[data-perspective="${modes[nextIdx]}"]`);
+      if (targetTab) targetTab.click();
     } else if (e.key === 'Escape') {
       const openItems = document.querySelectorAll('.work-item.is-open');
       openItems.forEach(item => {

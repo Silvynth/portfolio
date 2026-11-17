@@ -55,16 +55,6 @@
       </div>
 
       <div class="telemetry-right">
-        <!-- Switcher de Perspectiva Tri-Frente (Técnico / Reclutador / Negocio) -->
-        <div class="perspective-selector" role="group" aria-label="Perspectiva de Lectura">
-          <span class="perspective-label">LENTE //</span>
-          <button class="perspective-btn active" data-perspective="tech" title="Enfoque Técnico y de Sistemas (Esmeralda)">TÉCNICO</button>
-          <span class="perspective-divider">/</span>
-          <button class="perspective-btn" data-perspective="recruiter" title="Enfoque Reclutador y Competencias (Celeste)">RECLUTADOR</button>
-          <span class="perspective-divider">/</span>
-          <button class="perspective-btn" data-perspective="business" title="Enfoque Negocio y Retorno Operativo (Naranja)">NEGOCIO</button>
-        </div>
-
         <a href="cv.pdf" target="_blank" rel="noopener" class="cv-download-btn mono" title="Abrir Currículum en nueva pestaña (PDF directo sin lag)">
           📄 CV (PDF) ↗
         </a>
@@ -74,30 +64,64 @@
 
     <!-- 01. PRESENTACIÓN // PROPUESTA PROFESIONAL DIRECTA -->
     <section class="hero-statement">
+
+      <!-- MASTER LENS SWITCHER: Auto-explicativo, interactivo y con micro-animación kinética -->
+      <div class="hero-lens-bar">
+        <div class="lens-indicator-label mono">
+          <span class="lens-spark-dot"></span>
+          <span class="lens-spark-title">PERSPECTIVA // SELECCIONA TU ENFOQUE DE LECTURA:</span>
+        </div>
+        <div class="lens-switcher mono" role="tablist" aria-label="Perspectiva de Lectura">
+          <button class="lens-tab active" data-perspective="recruiter" role="tab" aria-selected="true" title="Enfoque de Competencias y Ciclo de Producción (Celeste)">
+            <span class="lens-tab-header">
+              <span class="lens-status-dot"></span>
+              <span class="lens-name">RECLUTADOR</span>
+            </span>
+            <span class="lens-sub">COMPETENCIAS & CICLO DE PRODUCCIÓN</span>
+          </button>
+
+          <button class="lens-tab" data-perspective="tech" role="tab" aria-selected="false" title="Enfoque de Arquitectura Interna, Concurrencia y Kernel (Esmeralda)">
+            <span class="lens-tab-header">
+              <span class="lens-status-dot"></span>
+              <span class="lens-name">TÉCNICO</span>
+            </span>
+            <span class="lens-sub">SISTEMAS LINUX & RUST / PROC</span>
+          </button>
+
+          <button class="lens-tab" data-perspective="business" role="tab" aria-selected="false" title="Enfoque de Impacto Financiero y Alta Disponibilidad (Naranja)">
+            <span class="lens-tab-header">
+              <span class="lens-status-dot"></span>
+              <span class="lens-name">NEGOCIO</span>
+            </span>
+            <span class="lens-sub">IMPACTO FINANCIERO & CERO DOWNTIME</span>
+          </button>
+        </div>
+      </div>
+
       <h1 id="hero-headline">
-        Desarrollo herramientas de sistemas, software de alto rendimiento <span class="dim">y plataformas enfocadas en estabilidad y uso eficiente de recursos.</span>
+        Ingeniero de Software: Sistemas Linux, Infraestructura DevOps <span class="dim">y desarrollo backend enfocado en calidad y estabilidad.</span>
       </h1>
 
       <div class="hero-meta">
-        <span class="mono-tag" id="hero-tag">00 // PERFIL</span>
+        <span class="mono-tag" id="hero-tag">00 // PERFIL EJECUTIVO</span>
         <p class="bio-text" id="hero-bio">
-          Ingeniero de software enfocado en <strong>sistemas Linux, infraestructura DevOps y desarrollo backend</strong>. Trabajo con preferencia en entornos nativos y APIs directas del sistema operativo, integrando librerías o frameworks cuando el proyecto lo requiere. Experiencia en telemetría de procesos con <code>/proc</code>, servicios concurrentes y optimización de recursos en producción.
+          Profesional de software con formación sólida en el ciclo completo de desarrollo, despliegue continuo (CI/CD), contenedores Docker y desarrollo backend con <strong>Rust y Python</strong>. Historial comprobado de entrega de sistemas modulares, pruebas de resiliencia y documentación técnica exhaustiva para entornos de trabajo multidisciplinarios.
         </p>
       </div>
 
       <!-- FRANJA EJECUTIVA: LECTURA RÁPIDA -->
       <div class="recruiter-strip">
         <div class="recruiter-cell">
-          <span class="recruiter-cell-label" id="rec-cell-01-label">01 // ENFOQUE PROFESIONAL</span>
-          <span class="recruiter-cell-value" id="rec-cell-01-val"><strong>Sistemas Linux & DevOps</strong> / Backend en Rust & Python</span>
+          <span class="recruiter-cell-label" id="rec-cell-01-label">01 // ROL OBJETIVO</span>
+          <span class="recruiter-cell-value" id="rec-cell-01-val"><strong>Software Engineer / DevOps</strong> & Backend Developer</span>
         </div>
         <div class="recruiter-cell">
-          <span class="recruiter-cell-label" id="rec-cell-02-label">02 // TECNOLOGÍAS PRINCIPALES</span>
-          <span class="recruiter-cell-value" id="rec-cell-02-val">Linux, <strong>Rust</strong>, Python, Docker, PostgreSQL, Btrfs</span>
+          <span class="recruiter-cell-label" id="rec-cell-02-label">02 // COMPETENCIAS CLAVE</span>
+          <span class="recruiter-cell-value" id="rec-cell-02-val">Linux, <strong>Rust</strong>, Python, Docker, CI/CD, PostgreSQL</span>
         </div>
         <div class="recruiter-cell">
           <span class="recruiter-cell-label" id="rec-cell-03-label">03 // DISPONIBILIDAD</span>
-          <span class="recruiter-cell-value" id="rec-cell-03-val">Inmediata • Remoto / Santiago de Chile (UTC-3)</span>
+          <span class="recruiter-cell-value" id="rec-cell-03-val">Inmediata • Modalidad Remota o Híbrida (Santiago)</span>
         </div>
         <div class="recruiter-cell">
           <span class="recruiter-cell-label">04 // CONTACTO RÁPIDO</span>

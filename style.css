@@ -14,7 +14,7 @@
   --accent-tech: #10b981;      /* Esmeralda / Git & Terminal */
   --accent-recruiter: #38bdf8; /* Celeste / Clean Executive */
   --accent-business: #f97316;  /* Naranja / Revenue & Uptime */
-  --accent: var(--accent-tech); /* Default: Técnico */
+  --accent: var(--accent-recruiter); /* Default: Reclutador (Foco Principal) */
   
   --hairline: rgba(255, 255, 255, 0.08);
   --hairline-hover: rgba(255, 255, 255, 0.22);
@@ -799,59 +799,189 @@ body.theme-paper .floating-preview {
 }
 
 /* ==========================================================================
-   TRI-PERSPECTIVE SELECTOR (Haute Horlogerie / Editorial Typography)
+   HERO MASTHEAD LENS SWITCHER (Above Title / Under Telemetry Clock)
+   Intuitive, Click-Animated, Haute Horlogerie Affordance
    ========================================================================== */
-.perspective-selector {
-  display: inline-flex;
+.hero-lens-bar {
+  margin-top: 1.5rem;
+  margin-bottom: 2.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 1.25rem;
+}
+
+.lens-indicator-label {
+  display: flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.65rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   color: var(--text-muted);
+  text-transform: uppercase;
 }
 
-.perspective-label {
-  opacity: 0.5;
-  font-size: 0.68rem;
-  user-select: none;
+.lens-spark-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  display: inline-block;
+  animation: spark-glow 2s infinite ease-in-out;
 }
 
-.perspective-divider {
-  opacity: 0.25;
-  user-select: none;
+@keyframes spark-glow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+    box-shadow: 0 0 14px var(--accent);
+  }
 }
 
-.perspective-btn {
+.lens-spark-title {
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+.lens-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+.lens-tab {
   background: none;
   border: none;
-  padding: 0 0.15rem;
+  padding: 0.85rem 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
+  text-align: left;
   cursor: pointer;
-  transition: color 0.15s ease, opacity 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  position: relative;
+  border-top: 1.5px solid var(--hairline);
+  transition: border-color 0.2s ease, transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
   outline: none;
-  text-decoration: none;
-  border-bottom: 1.5px solid transparent;
+  user-select: none;
 }
 
-.perspective-btn:hover {
+.lens-tab:hover {
+  border-top-color: var(--hairline-hover);
+  transform: translateY(-2px);
+}
+
+/* Haptic Tactile Compression on Click */
+.lens-tab:active {
+  transform: scale(0.97) translateY(1px);
+}
+
+.lens-tab-header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.lens-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--text-faint);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  display: inline-block;
+  position: relative;
+}
+
+.lens-name {
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.lens-sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.02em;
+  color: var(--text-faint);
+  line-height: 1.4;
+  transition: color 0.2s ease;
+}
+
+/* Active State */
+.lens-tab.active {
+  border-top: 2px solid var(--accent);
+}
+
+.lens-tab.active .lens-status-dot {
+  background-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  transform: scale(1.25);
+}
+
+.lens-tab.active .lens-name {
   color: var(--text-main);
-}
-
-.perspective-btn.active {
-  color: var(--accent);
   font-weight: 600;
-  border-bottom: 1.5px solid var(--accent);
 }
 
-/* Dynamic content fade during lens switch */
-.lens-transition {
-  opacity: 0;
-  transform: translateY(2px);
-  transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1), transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+.lens-tab.active .lens-sub {
+  color: var(--accent);
+  opacity: 0.95;
+}
+
+/* Ripple / Ping Effect on Click */
+.lens-tab.just-clicked {
+  animation: lens-tab-bounce 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lens-tab.just-clicked .lens-status-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  animation: lens-ping-ring 0.45s ease-out forwards;
+}
+
+@keyframes lens-tab-bounce {
+  0% { transform: scale(1); }
+  35% { transform: scale(0.96) translateY(2px); }
+  70% { transform: scale(1.02) translateY(-1px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+@keyframes lens-ping-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(3.5);
+    opacity: 0;
+  }
+}
+
+/* Fluid Cross-fade on Text Elements when Lens Shifts */
+.lens-swapping {
+  opacity: 0.2;
+  transform: translateY(3px);
+  filter: blur(1px);
+  transition: opacity 0.16s ease, transform 0.16s ease, filter 0.16s ease;
+}
+
+.lens-swapped {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+  transition: opacity 0.22s ease, transform 0.22s ease, filter 0.22s ease;
 }
 
 /* ==========================================================================
@@ -953,5 +1083,10 @@ body.theme-paper .floating-preview {
   .recruiter-strip {
     grid-template-columns: 1fr;
     gap: 1.4rem;
+  }
+  
+  .lens-switcher {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
 }
