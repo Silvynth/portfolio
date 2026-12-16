@@ -210,9 +210,6 @@ const LENS_DATA = {
         desc: `
           <p><strong>Problema:</strong> La administración de entornos locales y la visualización de grandes grafos de información suelen generar fragmentación y pérdida de contexto en interfaces tradicionales.</p>
           <p><strong>Arquitectura:</strong> Aplicación de administración y monitoreo con visualización espacial. Incorpora emulación de terminal interactiva con pseudo-terminales (PTY) y escalamiento controlado de privilegios, motor gráfico 2D/3D con matrices afines a 60 FPS estables para navegación de conocimiento, diagnóstico de red mediante ARP/DNS e inspección de esquemas en PostgreSQL y SQLite.</p>
-          <div class="drawer-actions">
-            <a href="https://github.com/Silvynth" target="_blank" rel="noopener" class="action-link">Detalles Técnicos en GitHub ↗</a>
-          </div>
         `
       },
       '03': {
@@ -225,9 +222,6 @@ const LENS_DATA = {
           <p><strong>Propósito de Investigación:</strong> Kurostris nació como un proyecto de investigación técnica sobre indexación, orden y gestión de árboles masivos de archivos, diseñado para resolver el desafío de precargar rutas de forma instantánea en proyectos gigantes o corporativos sin latencia de I/O.</p>
           <p><strong>Arquitectura de Alto Rendimiento:</strong> Aplicación nativa en Rust compilado con interfaz declarativa en Slint y renderizado OpenGL ES para Wayland. Emplea un sistema de proyección ortogonal en 45° que organiza jerarquías de gran volumen sin congestión de pantalla.</p>
           <p><strong>Eficiencia Extrema:</strong> Filtrado inteligente de artefactos de compilación pesados, logrando una tasa de refresco fluida de 165 FPS. Integración C con NVML para telemetría directa de GPU a microsegundos y consumo estricto menor a 25 MB de RAM en ejecución continua sin recolector de basura.</p>
-          <div class="drawer-actions">
-            <a href="https://github.com/Silvynth" target="_blank" rel="noopener" class="action-link">Ver Código en GitHub ↗</a>
-          </div>
         `
       },
       '04': {
@@ -239,9 +233,6 @@ const LENS_DATA = {
         desc: `
           <p><strong>Naturaleza del Proyecto:</strong> Proyecto experimental desarrollado como hobby e investigación práctica sobre el rendimiento de lenguajes nativos compilados (C99 puro) y renderizado gráfico directo con OpenGL sin frameworks de interfaz pesados. No pretende resolver una necesidad comercial, sino explorar la computación gráfica directa y el control total de recursos a bajo nivel.</p>
           <p><strong>Cálculo Matemático & Topología:</strong> Aplica fórmulas matemáticas de mecánica orbital y coordenadas baricéntricas para organizar y proyectar las notas de una base de conocimiento (Obsidian) en 13 sistemas tridimensionales en rotación. Incluye cálculo de trayectorias parabólicas balísticas, propagación de ondas senoidales y detección reactiva de cambios en el sistema de archivos con llamadas a inotify del kernel Linux, garantizando 60 FPS estables con 0% de uso de CPU en reposo.</p>
-          <div class="drawer-actions">
-            <a href="https://github.com/Silvynth/CosmosHUD" target="_blank" rel="noopener" class="action-link">Repositorio GitHub ↗</a>
-          </div>
         `
       },
       '05': {
@@ -299,9 +290,6 @@ const LENS_DATA = {
         desc: `
           <p><strong>Visión del Proyecto:</strong> Herramienta para ingenieros que centraliza el diagnóstico de conectividad, consulta de bases de datos relacionales y ejecución de scripts administrativos.</p>
           <p><strong>Competencias Evidenciadas:</strong> Manejo de procesos concurrentes, integración de terminal segura con control de privilegios, consultas optimizadas a PostgreSQL y visualización gráfica interactiva para análisis de dependencias de sistemas.</p>
-          <div class="drawer-actions">
-            <a href="https://github.com/Silvynth" target="_blank" rel="noopener" class="action-link">Detalles Técnicos en GitHub ↗</a>
-          </div>
         `
       },
       '03': {
@@ -313,9 +301,6 @@ const LENS_DATA = {
         desc: `
           <p><strong>Propósito de Investigación:</strong> Kurostris nació como un proyecto de investigación aplicada sobre el ordenamiento y gestión eficiente de múltiples archivos a gran escala, con la meta de precargar rutas arbitrarias de forma instantánea en proyectos corporativos o repositorios gigantescos sin saturar la memoria.</p>
           <p><strong>Competencias Evidenciadas:</strong> Dominio de Rust moderno y su sistema de tipos estricto, gestión de concurrencia segura, desarrollo de interfaces declarativas con Slint, aceleración OpenGL ES y cero penalización de recolección de basura.</p>
-          <div class="drawer-actions">
-            <a href="https://github.com/Silvynth" target="_blank" rel="noopener" class="action-link">Ver Código en GitHub ↗</a>
-          </div>
         `
       },
       '04': {
@@ -327,9 +312,6 @@ const LENS_DATA = {
         desc: `
           <p><strong>Visión del Proyecto:</strong> Proyecto personal de exploración técnica para estudiar el comportamiento de lenguajes nativos y llamadas directas al sistema operativo. Desarrollado en C99 puro y OpenGL sin depender de bibliotecas de interfaz pesadas.</p>
           <p><strong>Competencias Evidenciadas:</strong> Programación gráfica contra Xlib y OpenGL, implementación de modelos matemáticos para el posicionamiento y cálculo de nodos espaciales en 3D, y sincronización reactiva con llamadas al kernel Linux (inotify).</p>
-          <div class="drawer-actions">
-            <a href="https://github.com/Silvynth/CosmosHUD" target="_blank" rel="noopener" class="action-link">Repositorio GitHub ↗</a>
-          </div>
         `
       },
       '05': {
@@ -386,9 +368,6 @@ const LENS_DATA = {
         desc: `
           <p><strong>Impacto de Negocio:</strong> Reducción significativa del tiempo de resolución de incidencias en infraestructuras locales y de red.</p>
           <p><strong>Valor Aportado:</strong> Unifica la supervisión de bases de datos, conectividad y ejecución de tareas administrativas en una sola pantalla, permitiendo al personal resolver incidentes técnicos sin depender de múltiples licencias ni herramientas fragmentadas.</p>
-          <div class="drawer-actions">
-            <a href="https://github.com/Silvynth" target="_blank" rel="noopener" class="action-link">Detalles Técnicos en GitHub ↗</a>
-          </div>
         `
       },
       '03': {
@@ -400,9 +379,6 @@ const LENS_DATA = {
         desc: `
           <p><strong>Impacto de Negocio:</strong> En proyectos corporativos de gran escala, las herramientas de desarrollo convencionales tardan segundos en indexar directorios y consumen gigabytes de memoria, degradando la productividad de los equipos.</p>
           <p><strong>Valor Aportado:</strong> Kurostris resuelve este cuello de botella permitiendo precargar y navegar miles de rutas de archivos de manera instantánea y aleatoria. Al estar desarrollado en Rust nativo, consume menos de 25 MB de memoria RAM (una reducción de más del 90%), evitando bloqueos y aumentando la velocidad de navegación del desarrollador.</p>
-          <div class="drawer-actions">
-            <a href="https://github.com/Silvynth" target="_blank" rel="noopener" class="action-link">Ver Código en GitHub ↗</a>
-          </div>
         `
       },
       '04': {
@@ -414,9 +390,6 @@ const LENS_DATA = {
         desc: `
           <p><strong>Propósito:</strong> Ejercicio de investigación técnica y hobby personal enfocado en comprender el comportamiento y límites de rendimiento del software nativo cuando se prescinde de capas intermedias y navegadores embebidos.</p>
           <p><strong>Valor Técnico:</strong> Ilustra el dominio de algoritmos matemáticos complejos y renderizado gráfico fluido sin fugas de memoria ni consumo fantasma de CPU en segundo plano.</p>
-          <div class="drawer-actions">
-            <a href="https://github.com/Silvynth/CosmosHUD" target="_blank" rel="noopener" class="action-link">Repositorio GitHub ↗</a>
-          </div>
         `
       },
       '05': {
