@@ -177,11 +177,11 @@ const LENS_DATA = {
     accentName: 'ESMERALDA',
     toast: 'LENTE: TÉCNICO // SISTEMAS LINUX & CONCURRENCIA',
     heroTag: '00 // PERFIL TÉCNICO',
-    heroHeadline: 'Desarrollo herramientas de sistemas, software de alto rendimiento <span class="dim">y plataformas enfocadas en estabilidad y uso eficiente de recursos.</span>',
-    heroBio: 'Ingeniero de software enfocado en <strong>sistemas Linux, llamadas al kernel (/proc, inotify), desarrollo concurrente en Rust y automatización modular en Python</strong>. Priorizo entornos nativos, cero recolección de basura cuando la latencia importa y control predecible del ciclo de vida del software en producción.',
+    heroHeadline: 'Desarrollo backend y herramientas de sistemas en <span class="dim">Python, Rust y C sobre Linux.</span>',
+    heroBio: 'Desarrollador backend con interés en <strong>sistemas Linux, APIs, concurrencia y rendimiento</strong>. Trabajo con Python/FastAPI y PostgreSQL en servicios backend, y exploro Rust, C99 y llamadas directas al kernel en proyectos personales.',
     cells: [
-      { label: '01 // ENFOQUE TÉCNICO', val: '<strong>Sistemas Linux & Concurrencia</strong> / Kernel & Backend en Rust' },
-      { label: '02 // STACK NATIVO', val: 'Linux POSIX, <strong>Rust 1.99</strong>, Python, C-FFI, Btrfs, Docker' },
+      { label: '01 // ENFOQUE TÉCNICO', val: '<strong>Backend Python & Sistemas Linux</strong> / Rust & C' },
+      { label: '02 // STACK', val: 'Python (FastAPI), Rust, C, PostgreSQL, Docker, Linux POSIX' },
       { label: '03 // DISPONIBILIDAD', val: 'Inmediata • Remoto / Santiago de Chile (UTC-3)' }
     ],
     projects: {
@@ -236,7 +236,7 @@ const LENS_DATA = {
         `
       },
       '05': {
-        badge: '[ERP / LMS // POSTGRESQL RLS]',
+        badge: '[TITULACIÓN // POSTGRESQL RLS]',
         tech: 'Flutter Web • PostgreSQL • Supabase',
         metric: 'Multi-Tenant // RLS Hardened',
         rowTag: 'ENTERPRISE SAAS // POSTGRESQL RLS',
@@ -244,9 +244,10 @@ const LENS_DATA = {
         desc: `
           <p><strong>El Problema:</strong> Las plataformas de gestión institucional suelen carecer de un aislamiento estricto de privilegios entre estamentos directivos, docentes y usuarios finales.</p>
           <p><strong>La Arquitectura:</strong> Plataforma integral de gestión escolar y aula virtual respaldada por PostgreSQL relacional. Implementa aislamiento multicapa mediante Row Level Security (RLS) estricto, garantizando que cada consulta esté filtrada criptográficamente a nivel de motor de base de datos.</p>
-          <p><strong>Módulos en Producción:</strong> Libro de clases digital, registro de asistencia por bloques, módulo de remuneraciones con Edge Functions en Deno/TypeScript y pipeline automatizado con GitHub Actions.</p>
+          <p><strong>Módulos Principales:</strong> Libro de clases digital, registro de asistencia por bloques, módulo de RRHH con Edge Functions en Deno/TypeScript y pipeline automatizado con GitHub Actions.</p>
+          <p><strong>Contexto:</strong> Proyecto de titulación con distinción, documentado como producto para cliente real: arquitectura, informes de costos, mantenimiento, métricas y KPIs.</p>
           <div class="drawer-actions">
-            <span class="mono-tag" style="align-self: center;">PROYECTO EMPRESARIAL AUDITADO EN PRODUCCIÓN</span>
+            <span class="mono-tag" style="align-self: center;">PROYECTO DE TITULACIÓN CON DISTINCIÓN // ORIENTADO A CLIENTE REAL</span>
           </div>
         `
       }
@@ -257,12 +258,12 @@ const LENS_DATA = {
     accentName: 'CELESTE',
     toast: 'LENTE: RECLUTADOR // COMPETENCIAS & RESILIENCIA',
     heroTag: '00 // PERFIL EJECUTIVO',
-    heroHeadline: 'Ingeniero de Software: Sistemas Linux, Infraestructura DevOps <span class="dim">y desarrollo backend enfocado en calidad y estabilidad.</span>',
-    heroBio: 'Profesional de software con formación sólida en el ciclo completo de desarrollo, despliegue continuo (CI/CD), contenedores Docker y desarrollo backend con <strong>Rust y Python</strong>. Historial comprobado de entrega de sistemas modulares, pruebas de resiliencia y documentación técnica exhaustiva para entornos de trabajo multidisciplinarios.',
+    heroHeadline: 'Desarrollador Backend enfocado en Python, FastAPI y PostgreSQL <span class="dim">con base en sistemas Linux y seguridad de datos.</span>',
+    heroBio: 'Ingeniero en Informática titulado y desarrollador backend con práctica profesional en APIs REST, modelado de datos y protección de información sensible (PII). Complemento mi trabajo con proyectos en <strong>Rust, C y Linux</strong>.',
     cells: [
-      { label: '01 // ROL OBJETIVO', val: '<strong>Software Engineer / DevOps</strong> & Backend Developer' },
-      { label: '02 // COMPETENCIAS CLAVE', val: 'Linux, <strong>Rust</strong>, Python, Docker, CI/CD, PostgreSQL' },
-      { label: '03 // DISPONIBILIDAD', val: 'Inmediata • Modalidad Remota o Híbrida (Santiago)' }
+      { label: '01 // ROL OBJETIVO', val: '<strong>Desarrollador Backend</strong> (Python · FastAPI · PostgreSQL)' },
+      { label: '02 // COMPETENCIAS CLAVE', val: '<strong>Python</strong>, FastAPI, PostgreSQL, Docker, Git/CI-CD, Linux' },
+      { label: '03 // DISPONIBILIDAD', val: 'Inmediata • Remota (Chile, UTC-3)' }
     ],
     projects: {
       '01': {
@@ -315,16 +316,16 @@ const LENS_DATA = {
         `
       },
       '05': {
-        badge: '[ENTERPRISE SAAS & FULL-STACK]',
+        badge: '[TITULACIÓN // FULL-STACK & DATOS]',
         tech: 'Flutter Web • PostgreSQL • Supabase',
-        metric: 'Auditado en Producción',
+        metric: 'Proyecto de Titulación con Distinción',
         rowTag: 'SAAS INSTITUCIONAL // CLOUD',
-        rowDesc: 'Sistema empresarial integral desplegado en producción con seguridad RLS y CI/CD automatizado.',
+        rowDesc: 'Sistema integral para gestión escolar con seguridad RLS y CI/CD automatizado.',
         desc: `
-          <p><strong>Visión del Proyecto:</strong> Solución empresarial completa para instituciones educativas, que reemplaza sistemas analógicos por una plataforma web segura y centralizada para cientos de usuarios activos.</p>
+          <p><strong>Visión del Proyecto:</strong> Plataforma web para instituciones educativas que centraliza gestión académica, asistencia y RRHH. Proyecto de titulación con distinción, documentado como producto para cliente real (arquitectura, informes de costos, mantenimiento, métricas y KPIs).</p>
           <p><strong>Competencias Evidenciadas:</strong> Arquitectura full-stack robusta, modelado de bases de datos relacionales en PostgreSQL con políticas de seguridad avanzadas (RLS), desarrollo de micro-servicios serverless en TypeScript y canal de despliegue continuo (CI/CD) con GitHub Actions.</p>
           <div class="drawer-actions">
-            <span class="mono-tag" style="align-self: center;">PROYECTO EMPRESARIAL AUDITADO EN PRODUCCIÓN</span>
+            <span class="mono-tag" style="align-self: center;">PROYECTO DE TITULACIÓN CON DISTINCIÓN // ORIENTADO A CLIENTE REAL</span>
           </div>
         `
       }
@@ -335,12 +336,12 @@ const LENS_DATA = {
     accentName: 'NARANJA',
     toast: 'LENTE: NEGOCIO // REDUCCIÓN DE COSTOS & CONTINUIDAD',
     heroTag: '00 // IMPACTO DE NEGOCIO',
-    heroHeadline: 'Optimizo infraestructura de software para reducir costos de servidores <span class="dim">y prevenir caídas operativas.</span>',
-    heroBio: 'Especialista en desarrollo y estabilidad tecnológica orientado a resultados financieros: <strong>reducción del gasto en infraestructura en la nube, garantía de operatividad continua (uptime) y automatización de procesos críticos</strong> para eliminar cuellos de botella operativos en organizaciones y empresas.',
+    heroHeadline: 'Construyo backend estable y seguro para <span class="dim">reducir costos operativos y proteger datos del negocio.</span>',
+    heroBio: 'Desarrollador backend orientado a resultados operativos: APIs confiables, automatización de procesos, reducción de costos de infraestructura y protección de datos sensibles. Proyectos documentados con foco en mantenimiento y costo total de operación.',
     cells: [
-      { label: '01 // RETORNO DE INVERSIÓN', val: '<strong>Reducción de Costos de Cómputo</strong> y prevención de downtime' },
-      { label: '02 // ENFOQUE DE ENTREGA', val: 'Sistemas estables, automatización operativa y alta seguridad' },
-      { label: '03 // CONTRATACIÓN', val: 'Disponible para incorporación a proyectos de alto impacto' }
+      { label: '01 // FOCO OPERATIVO', val: '<strong>APIs estables y datos protegidos</strong> / automatización de procesos' },
+      { label: '02 // ENFOQUE DE ENTREGA', val: 'Documentación, mantenimiento y costo de operación medible' },
+      { label: '03 // CONTRATACIÓN', val: 'Disponible para proyectos de backend y manejo de datos' }
     ],
     projects: {
       '01': {
@@ -399,10 +400,10 @@ const LENS_DATA = {
         rowTag: 'SISTEMA DE GESTIÓN INSTITUCIONAL',
         rowDesc: 'Plataforma que digitaliza la gestión escolar y de recursos humanos, reduciendo costos administrativos.',
         desc: `
-          <p><strong>Impacto de Negocio:</strong> Transición completa de registros físicos en papel y planillas desorganizadas a una plataforma digital auditada y en cumplimiento de normativas.</p>
-          <p><strong>Valor Aportado:</strong> Ahorro de cientos de horas de trabajo administrativo mediante el registro en línea de asistencia, notas y nóminas de sueldo. Seguridad reforzada a nivel bancario para salvaguardar datos confidenciales de alumnos y empleados.</p>
+          <p><strong>Impacto de Negocio:</strong> Transición de registros físicos y planillas a una plataforma digital centralizada para la gestión escolar y de recursos humanos.</p>
+          <p><strong>Valor Aportado:</strong> Automatización de registros de asistencia, notas y procesos de RRHH, con documentación de costos de operación y mantenimiento. Políticas de seguridad a nivel de base de datos (RLS) para resguardar datos confidenciales de alumnos y empleados.</p>
           <div class="drawer-actions">
-            <span class="mono-tag" style="align-self: center;">PROYECTO EMPRESARIAL AUDITADO EN PRODUCCIÓN</span>
+            <span class="mono-tag" style="align-self: center;">PROYECTO DE TITULACIÓN CON DISTINCIÓN // ORIENTADO A CLIENTE REAL</span>
           </div>
         `
       }
